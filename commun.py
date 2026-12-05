@@ -18,6 +18,11 @@ def get_features(df):
     return df.drop(columns=NON_FEATURE_COLS)
 
 
+def get_regression_features(df, target="DYRK1A_N"):
+    """Return protein features for regression, excluding the value being predicted."""
+    return get_features(df).drop(columns=[target])
+
+
 def get_groups(df):
     """Mouse number for GroupKFold: '309_1' -> '309'."""
     return df["MouseID"].str.split("_").str[0]

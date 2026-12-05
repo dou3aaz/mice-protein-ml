@@ -6,3 +6,4 @@ seaborn
 xlrd
 openpyxl
 jupyter
+python-docx
